@@ -18,6 +18,19 @@
     "skipLibCheck": true,
     "strict": true,
     "strictPropertyInitialization": false,
-    "types": ["vitest/globals", "node"]
-  }
+    "types": ["vitest/globals", "node"],
+    "paths": {
+      "@osibros/nestjs-dynamodb": ["./libs/nestjs-dynamodb/src/index.ts"],
+      "@osibros/nestjs-dynamodb/*": ["./libs/nestjs-dynamodb/src/*"]
+    }
+  },
+  "files": [],
+  "references": [
+    {
+      "path": "./apps/playground/tsconfig.app.json"
+    },
+    {
+      "path": "./tsconfig.spec.json"
+    }
+  ]
 }

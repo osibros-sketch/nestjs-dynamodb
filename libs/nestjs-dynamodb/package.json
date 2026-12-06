@@ -1,0 +1,21 @@
+{
+  "name": "@osibros/nestjs-dynamodb",
+  "version": "0.1.0",
+  "description": "A NestJS persistence library for DynamoDB featuring generic repositories, lifecycle hooks, soft-delete support, and transaction orchestration.",
+  "author": "Osemekhian Omoifo",
+  "license": "MIT",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "nestjs",
+    "dynamodb",
+    "aws",
+    "persistence",
+    "repository",
+    "transactions",
+    "soft-delete"
+  ]
+}
