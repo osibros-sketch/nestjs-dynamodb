@@ -20,5 +20,8 @@
     "playground",
     "testing",
     "example"
-  ]
+  ],
+  "dependencies": {
+    "@osibros/nestjs-dynamodb": "file:../../dist/packages/archives/osibros-nestjs-dynamodb-0.1.0.tgz"
+  }
 }
