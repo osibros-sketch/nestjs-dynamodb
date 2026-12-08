@@ -20,8 +20,10 @@
     "strictPropertyInitialization": false,
     "types": ["vitest/globals", "node"],
     "paths": {
-      "@osibros/nestjs-dynamodb": ["./libs/nestjs-dynamodb/src/index.ts"],
-      "@osibros/nestjs-dynamodb/*": ["./libs/nestjs-dynamodb/src/*"]
+      "@osibros/nestjs-dynamodb": ["./libs/nestjs-dynamodb/src/index.ts"]
+
+      // Uncomment the code below to allow deep imports, which bypasses the library's public API boundary
+      /* "@osibros/nestjs-dynamodb/*": ["./libs/nestjs-dynamodb/src/*"] */
     }
   },
   "files": [],
