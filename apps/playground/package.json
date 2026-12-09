@@ -1,0 +1,27 @@
+{
+  "name": "@osibros/playground",
+  "version": "0.1.0",
+  "description": "A NestJS application for experimenting with and testing @osibros/nestjs-dynamodb library.",
+  "author": "Osemekhian Omoifo",
+  "license": "MIT",
+  "type": "module",
+  "main": "index.js",
+  "directories": {
+    "test": "test"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "nestjs",
+    "dynamodb",
+    "aws",
+    "persistence",
+    "playground",
+    "testing",
+    "example"
+  ],
+  "dependencies": {
+    "@osibros/nestjs-dynamodb": "file:../../dist/packages/archives/osibros-nestjs-dynamodb-0.1.0.tgz"
+  }
+}
