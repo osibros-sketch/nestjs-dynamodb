@@ -3,6 +3,7 @@
     "github",
     "monorepo",
     "packaging",
-    "playground"
+    "playground",
+    "nestjs-dynamodb"
   ]
 }
