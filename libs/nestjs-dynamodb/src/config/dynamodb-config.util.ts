@@ -7,10 +7,8 @@ import { DynamodbConfig } from './dynamodb-config.interface.js';
  */
 export function resolveDynamodbConfig(
   config: DynamodbConfig,
-): Required<
-  Pick<DynamodbConfig, 'tableName' | 'region' | 'maxAttempts' | 'retryMode'>
-> &
-  Omit<DynamodbConfig, 'tableName' | 'region' | 'maxAttempts' | 'retryMode'> {
+): Required<Pick<DynamodbConfig, 'tableName' | 'maxAttempts' | 'retryMode'>> &
+  Omit<DynamodbConfig, 'tableName' | 'maxAttempts' | 'retryMode'> {
   if (!config || typeof config !== 'object') {
     throw new BadRequestError('DynamoDB configuration must be provided');
   }
@@ -62,7 +60,7 @@ export function resolveDynamodbConfig(
   return {
     ...config,
     tableName: config.tableName.trim(),
-    region: config.region?.trim() ?? DYNAMODB_DEFAULTS.region,
+    region: config.region?.trim(),
     maxAttempts: config.maxAttempts ?? DYNAMODB_DEFAULTS.maxAttempts,
     retryMode: config.retryMode ?? DYNAMODB_DEFAULTS.retryMode,
   };

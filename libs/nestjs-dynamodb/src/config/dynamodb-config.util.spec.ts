@@ -13,7 +13,6 @@ describe('resolveDynamodbConfig', () => {
 
       expect(result).toEqual({
         tableName: 'users',
-        region: 'us-east-1',
         maxAttempts: 3,
         retryMode: 'standard',
       });
@@ -137,14 +136,6 @@ describe('resolveDynamodbConfig', () => {
       });
 
       expect(result.region).toBe('eu-west-1');
-    });
-
-    it('should use the default region when region is omitted', () => {
-      const result = resolveDynamodbConfig({
-        tableName: 'users',
-      });
-
-      expect(result.region).toBe('us-east-1');
     });
 
     it('should reject a non-string region', () => {
