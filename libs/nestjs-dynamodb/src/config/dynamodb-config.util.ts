@@ -2,13 +2,17 @@ import { BadRequestError } from '../errors/bad-request.error.js';
 import { DYNAMODB_DEFAULTS } from './dynamodb-config.constants.js';
 import { DynamodbConfig } from './dynamodb-config.interface.js';
 
+export type ResolvedDynamodbConfig = Required<
+  Pick<DynamodbConfig, 'tableName' | 'maxAttempts' | 'retryMode'>
+> &
+  Omit<DynamodbConfig, 'tableName' | 'maxAttempts' | 'retryMode'>;
+
 /**
  * Validates and applies defaults to DynamoDB configuration.
  */
 export function resolveDynamodbConfig(
   config: DynamodbConfig,
-): Required<Pick<DynamodbConfig, 'tableName' | 'maxAttempts' | 'retryMode'>> &
-  Omit<DynamodbConfig, 'tableName' | 'maxAttempts' | 'retryMode'> {
+): ResolvedDynamodbConfig {
   if (!config || typeof config !== 'object') {
     throw new BadRequestError('DynamoDB configuration must be provided');
   }

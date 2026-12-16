@@ -11,6 +11,15 @@ export interface UpdateClauseOptions {
    * SET version = if_not_exists(version, :zero) + :one
    */
   incrementVersion?: boolean;
+
+  /**
+   * Sets attributes only when they do not already exist.
+   *
+   * Generates expressions of the form:
+   *
+   * SET attribute = if_not_exists(attribute, :value)
+   */
+  setIfNotExists?: Record<string, unknown>;
 }
 
 /**
@@ -29,8 +38,35 @@ export function buildUpdateClause(
   const names: Record<string, string> = {};
   const values: Record<string, unknown> = {};
 
+  const changedFields = new Set(Object.keys(changes));
+  const conditionalFields = Object.keys(options?.setIfNotExists ?? {});
+
+  // Prevent multiple operations from targeting the same attribute.
+  const duplicateFields = conditionalFields.filter((field) =>
+    changedFields.has(field),
+  );
+
+  if (duplicateFields.length > 0) {
+    throw new Error(
+      `Attributes cannot appear in both changes and setIfNotExists: ${duplicateFields.join(', ')}`,
+    );
+  }
+
+  if (options?.incrementVersion && changedFields.has('version')) {
+    throw new Error(
+      'Version cannot be explicitly updated when incrementVersion is enabled',
+    );
+  }
+
+  if (options?.incrementVersion && conditionalFields.includes('version')) {
+    throw new Error(
+      'Version cannot be conditionally initialized when incrementVersion is enabled',
+    );
+  }
+
   let index = 0;
 
+  // Ordinary SET and REMOVE operations.
   for (const [key, value] of Object.entries(changes)) {
     index++;
 
@@ -48,13 +84,29 @@ export function buildUpdateClause(
     values[valuePlaceholder] = value;
   }
 
-  if (options?.incrementVersion) {
-    if (Object.hasOwn(changes, 'version')) {
+  // SET attribute = if_not_exists(attribute, value).
+  for (const [key, value] of Object.entries(options?.setIfNotExists ?? {})) {
+    if (value === undefined) {
       throw new Error(
-        'Version cannot be explicitly updated when incrementVersion is enabled',
+        `setIfNotExists does not support undefined values: ${key}`,
       );
     }
 
+    index++;
+
+    const namePlaceholder = `#n${index}`;
+    const valuePlaceholder = `:v${index}`;
+
+    names[namePlaceholder] = key;
+    values[valuePlaceholder] = value;
+
+    setParts.push(
+      `${namePlaceholder} = if_not_exists(${namePlaceholder}, ${valuePlaceholder})`,
+    );
+  }
+
+  // Atomic version increment.
+  if (options?.incrementVersion) {
     names['#version'] = 'version';
     values[':zero'] = 0;
     values[':one'] = 1;
