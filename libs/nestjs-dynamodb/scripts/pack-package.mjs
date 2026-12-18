@@ -1,4 +1,4 @@
-import { mkdir, readFile } from 'node:fs/promises';
+import { mkdir, readFile, rm } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { exec } from 'node:child_process';
@@ -153,7 +153,12 @@ async function packPackage() {
     throw new Error(`Expected archive was not created: ${archivePath}`);
   }
 
-  validateArchiveContents(report, packageJson);
+  try {
+    validateArchiveContents(report, packageJson);
+  } catch (error) {
+    await rm(archivePath, { force: true });
+    throw error;
+  }
 
   console.log(
     `Archive validated: ${report.files.length} files, ` +

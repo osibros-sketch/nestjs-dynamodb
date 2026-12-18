@@ -30,6 +30,9 @@ export * from './factory/dynamodb-base.factory.js';
 // Repository
 export * from './repository/dynamodb-base.repository.js';
 
+// Transaction orchestration
+export * from './transaction/dynamodb-transact.orchestrator.js';
+
 // Transaction contracts
 export * from './transaction/interfaces/transact-operation.interface.js';
 

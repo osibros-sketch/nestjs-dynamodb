@@ -97,6 +97,18 @@ async function validatePreparedPackage(packageJson) {
     errors.push('Package root export "." is missing.');
   }
 
+  if (!packageJson.exports?.['./package.json']) {
+    errors.push('Package root export "./package.json" is missing.');
+  }
+
+  if (!packageJson.engines?.node) {
+    errors.push('Package engines.node is missing.');
+  }
+
+  if (!packageJson.publishConfig?.access) {
+    errors.push('Package publishConfig.access is missing.');
+  }
+
   // Validate runtime entry point.
   const packageRuntimeEntry = packageJson.exports?.['.']?.import;
 
@@ -186,6 +198,13 @@ async function preparePackage() {
         types: './types/index.d.ts',
         import: './src/index.js',
       },
+      './package.json': './package.json',
+    },
+    engines: {
+      node: '>=22',
+    },
+    publishConfig: {
+      access: 'public',
     },
     files: ['src', 'types', 'LICENSE', 'README.md'],
     keywords: packageMetadata.keywords,
